@@ -101,6 +101,20 @@ log msg = do theLog <- get
              put theLog'
              return (numMsgs theLog')
 
+-- Recall that the 'Monad' typeclass is defined as follows:
+--
+-- class Applicative m => Monad m where
+--     -- main two functions:
+--     return :: a -> m a
+--     (>>=) :: m a -> (a -> m b) -> m b
+
+--     -- it also has some additional functions, among which:
+--     (>>) :: m a -> m b -> m b
+--     ma >> mb = ma >>= \_ -> mb
+
+-- so we can desugar the Do-notation into using return, >>= (and >>) directly.
+--
+--
 -- a) Convert log to use >>=, return, and >>
 
 
