@@ -168,12 +168,17 @@ currently still subject to change.
       <td>45</td>
       <td>Tue 3 Nov<br /></td>
       <td>Q&A session (for exam prep)
-        <br><a href="slides/QandA2025.hs">Example
-  code & Questions/solutions used</a>
+        <br><a href="slides/lectureQA_clean.hs">The example problems
+      that we considered</a>
+        <br><a href="slides/scribles_lectureQA.hs">including the
+      answers we developed.
+        </a>
         <!-- <br><a href="slides/Test.hs">Example questions</a> -->
         <!-- <br><a href="slides/Test-Answers.hs">Example questions solutions</a> -->
       </td>
-      <td><a href="slides/QandA2024.hs">Code from the lecture</a>
+      <td><a href="slides/QandA2025.hs">Questions/Solutions from last
+      year</a>
+      <br><a href="slides/QandA2024.hs">or even from the year before</a>
        <br><a href="slides/Lecture15-syllabus.txt">Syllabus</a></td>
       <td>Frank</td>
     </tr>
