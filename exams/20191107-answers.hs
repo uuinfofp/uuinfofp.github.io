@@ -1,6 +1,8 @@
 module Exam where
 import Prelude hiding (log)
 import System.Environment
+import Data.Map.Strict (Map)
+import qualified Data.Map.Strict as Map
 
 --------------------------------------------------------------------------------
 -- * 1. Functors and Monoids
@@ -47,20 +49,29 @@ before :: Eq a => [a] -> [a] -> [a] -> Bool
 before xs ys zs = let i = findFirst xs zs -- 1
                       j = findFirst ys zs -- 1
                   in i <= j -- 2
-                     && j < Never -- 2
--- OR
+                     && j < Never -- 2 -- or equivalently and more sensibly && i != Never && j != Never
 
-before xs ys zs = case (findFirst xs zs, findFirst ys zs) of -- 2
-                    (Never     ,_)           -> False -- 1
-                    (_         ,Never)       -> False -- 1
-                    (TheFirst i, TheFirst j) -> i <= j -- 2
+-- Remember that 
+instance Ord a => Ord (First a) where
+  Never <= Never = True
+  TheFirst a <= TheFirst a' = a <= a' 
+  TheFirst _ <= Never = True
+  _ <= _ = False 
+
+-- i <= j <=> (i == Never && j == Never) || (i == TheFirst a) && (j == TheFirst a') && a <= a' 
+
+-- OR, equivalently (alternative solution, not a second definition):
+-- before xs ys zs = case (findFirst xs zs, findFirst ys zs) of -- 2
+--                      (Never     ,_)           -> False -- 1
+--                      (_         ,Never)       -> False -- 1
+--                      (TheFirst i, TheFirst j) -> i <= j -- 2
 
 -- (c)
 -- We could have concatImpl xs ys containing elements outside of xs and ys. -- 4
 -- AND/OR
 -- We could have concatImpl xs ys shorter than xs ++ ys in case xs is a sublist of ys. -- 4
 -- AND/OR
--- We could have concatImpl xs ys containing multiple copies or xs and ys. -- 4
+-- We could have concatImpl xs ys containing multiple copies of xs and ys. -- 4
 
 -- (d)
 concatSpec                  :: Eq a => ([a] -> [a] -> [a])
@@ -68,13 +79,40 @@ concatSpec                  :: Eq a => ([a] -> [a] -> [a])
 concatSpec concatImpl xs ys = let zs = xs `concatImpl` ys
                               in before xs ys zs && length xs + length ys == length zs -- 4
 
+-- GRADING NOTE: Give full points for either the answer above or the following
+-- stronger, pointwise-correct version (which also does not use (++)):
+-- concatSpec concatImpl xs ys =
+--   let zs = xs `concatImpl` ys
+--   in before xs ys zs
+--      && length zs == length xs + length ys
+--      && isPrefixOf xs zs
+--      && isPrefixOf (reverse ys) (reverse zs)
+--
+-- Why both merit full points:
+-- * At a SINGLE input pair, the shorter test can accept a wrong result.
+--   For instance, weirdConcat xs ys = xs ++ reverse ys is fully polymorphic,
+--   and concatSpec weirdConcat "ab" "bc" is True even though the result
+--   "abcb" is not "abbc". The stronger test rules out such false positives.
+-- * However, for a genuinely parametric concatImpl :: [a] -> [a] -> [a],
+--   passing the shorter test for ALL pairs of finite lists (of all types)
+--   already forces concatImpl = (++). On lists whose elements are all
+--   pairwise distinct, the two contiguous occurrences cannot overlap;
+--   their order and the length equation force exact concatenation.
+--   Every other input pair is an elementwise image of such a distinct pair;
+--   parametricity then forces the same result for arbitrary inputs.
+-- * This universal argument needs the candidate's unconstrained polymorphic
+--   type. The Eq constraint in concatSpec itself permits Eq-constrained
+--   candidates that can exploit matching elements, so its type alone does
+--   not enforce the universal argument. Both interpretations are reasonable
+--   for grading this question, hence either answer receives 4/4.
+
 --------------------------------------------------------------------------------
 -- * 3. Monads
 --------------------
 -- (a)
 combineLookup :: Ord k => (v -> v -> Maybe b) -> k -> k -> Map k v -> Maybe b
-combineLookup f k1 k2 m = do v1 <- lookup k1 m -- 1
-                             v2 <- lookup k2 m -- 1
+combineLookup f k1 k2 m = do v1 <- Map.lookup k1 m -- 1
+                             v2 <- Map.lookup k2 m -- 1
                              f v1 v2 -- 2
 
 -- (b)
@@ -145,7 +183,7 @@ withoutLogging (MkLog _ x) = return x -- 2
 --   size Leaf
 -- = { def size -- e } -- 1/2
 --   0
--- = { def length } -- 1/2
+-- = { lemma -- k } -- 1/2
 --   length []
 -- = { def toList -- g } -- 1/2
 --   length (toList Leaf)
@@ -153,7 +191,7 @@ withoutLogging (MkLog _ x) = return x -- 2
 --   (length . toList) Leaf
 
 
--- induction step: t = Node l x r -- 7 in total
+-- induction step: t = Node l x r -- 6 in total
 -- We assume the IH: size t' = (length . toList) t', for t' in {l,r} -- 2
 
 --   size (Node l x r)
@@ -163,7 +201,7 @@ withoutLogging (MkLog _ x) = return x -- 2
 --   (length . toList) l + 1 + (length . toList) r
 -- = { def . 2x -- i } 1/2
 --   length (toList l) + 1 + length (toList r)
--- = { def length } 1/2
+-- = { lemma -- l } 1/2
 --   length (toList l) + length [x] + length (toList r)
 -- = { lemma -- j } 1/2
 --   length (toList l ++ [x] ++ toList r)
@@ -178,11 +216,11 @@ withoutLogging (MkLog _ x) = return x -- 2
 --------------------
 -- (a)
 
--- WHNF (top level constructor :) 
--- -> False
--- WHNF (lambda expression)
--- -> e
--- WHNF (partial application of function)
+-- A: WHNF (top-level constructor (:))
+-- B: -> False
+-- C: WHNF (lambda expression)
+-- D: -> 42
+-- E: WHNF (partial application of function)
 
 -- 2 points for each: 1 for right answer, 1 for reason/reduction
 
