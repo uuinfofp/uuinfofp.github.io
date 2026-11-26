@@ -16,8 +16,8 @@ title: Exams from previous years
 <td>2026</td>
 <td><a href="exams/20261008.pdf">No answers</a></td>
 <td><a href="exams/20261008-answers.hs">Answers</a></td>
-<td></td>
-<td></td>
+<td><a href="exams/20261112.pdf">No answers</a></td>
+<td><a href="exams/20261112-answers.hs">Answers</a></td>
 <td></td>
 <td></td>
 </tr>
