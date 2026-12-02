@@ -198,12 +198,12 @@ currently still subject to change.
       <td></td>
       <td></td>
     </tr>
-    <!-- </tr><tr class="warning"> -->
-    <!--   <td>03</td> -->
-    <!--   <td>Thu 15 Jan 17:00-19:30</td> -->
-    <!--   <td><b>Retake exam</b></td> -->
-    <!--   <td></td> -->
-    <!--   <td></td> -->
-    <!-- </tr> -->
+    </tr><tr class="warning">
+      <td>50</td>
+      <td>Thu 10 Dec 17:00-19:30</td>
+      <td><b>Retake exam</b></td>
+      <td></td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
