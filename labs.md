@@ -53,12 +53,12 @@ that has some small getting started exercises.
 <td><a href="practicals/gloss-counter.zip">Example game</a></td>
 <td><a href="http://uu.brightspace.com">Brightspace</a></td>
 </tr>
-<!-- <tr> -->
-<!-- <td>Sun 11 Jan 23:59</td> -->
-<!-- <td><a href="practicals/RetakeAssignment.pdf">Retake Assignment: Monads</a></td> -->
-<!-- <td><a href="practicals/RetakeAssignment.hs">RetakeAssignment.hs</a></td> -->
-<!-- <td><a href="https://prairielearn.science.uu.nl">PrairieLearn</a></td> -->
-<!-- </tr> -->
+<tr>
+<td>Mon 18 Jan 23:59</td>
+<td><a href="practicals/RetakeAssignment.pdf">Retake Assignment: Monads</a></td>
+<td><a href="practicals/RetakeAssignment.hs">RetakeAssignment.hs</a></td>
+<td><a href="https://prairielearn.science.uu.nl">PrairieLearn</a></td>
+</tr>
 </table>
 
 ### Practicals from previous years
